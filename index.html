@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0f">
-<title>George Schober — Expert Technical Designer</title>
-<meta name="description" content="Expert Technical Designer on Call of Duty specializing in AI. Portfolio covering enemy archetype design, combat systems, and generative-AI-augmented tooling.">
+<title>George Schober: Senior Game Designer and Prototyper</title>
+<meta name="description" content="Senior game designer and prototyper working on Call of Duty. Combat, enemy AI, and systems design, from first prototype to release.">
 <link rel="canonical" href="https://georgeschober.com/">
 
 <!-- Open Graph (Facebook, LinkedIn, Slack, iMessage, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="George Schober">
-<meta property="og:title" content="George Schober — Expert Technical Designer">
-<meta property="og:description" content="Expert Technical Designer on Call of Duty specializing in AI. Portfolio covering enemy archetype design, combat systems, and generative-AI-augmented tooling.">
+<meta property="og:title" content="George Schober: Senior Game Designer and Prototyper">
+<meta property="og:description" content="Senior game designer and prototyper working on Call of Duty. Combat, enemy AI, and systems design, from first prototype to release.">
 <meta property="og:url" content="https://georgeschober.com/">
 <meta property="og:image" content="https://georgeschober.com/images/avatar.png">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="George Schober — Expert Technical Designer">
-<meta name="twitter:description" content="Expert Technical Designer on Call of Duty specializing in AI. Portfolio covering enemy archetype design, combat systems, and generative-AI-augmented tooling.">
+<meta name="twitter:title" content="George Schober: Senior Game Designer and Prototyper">
+<meta name="twitter:description" content="Senior game designer and prototyper working on Call of Duty. Combat, enemy AI, and systems design, from first prototype to release.">
 <meta name="twitter:image" content="https://georgeschober.com/images/avatar.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,6 +171,7 @@
   #page-rockstar .detail,
   #page-plunderpanic .detail,
   #page-whipslash .detail,
+  #page-zip-doors .detail,
   .resume-page {
     background: rgba(10,10,15,0.75);
     backdrop-filter: blur(18px);
@@ -392,6 +393,11 @@
     margin-bottom: 1rem;
   }
   .cod-game-locked .cod-game-hero { opacity: 0.55; }
+  .cod-clip {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); border-radius: 10px;
+    margin: 0.75rem 0 1rem;
+  }
   .cod-game-note {
     color: var(--text-muted);
     font-size: 0.88rem;
@@ -533,6 +539,50 @@
     box-shadow: none;
   }
 
+  /* ── CASE STUDY ── */
+  .case-study .case-body {
+    color: #b5b3ac; font-size: 0.95rem; line-height: 1.75;
+    max-width: 680px; margin-bottom: 1rem;
+  }
+  .case-body strong { color: var(--text); }
+  .case-facts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .case-facts dt {
+    color: var(--text-muted); font-size: 0.75rem;
+  }
+  .case-facts dd { color: var(--text); font-size: 0.9rem; }
+  .rune-compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin: 1.5rem 0 0.6rem;
+  }
+  .rune-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .rune-panel h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 1rem; }
+  .rune-row { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+  .rune {
+    width: 56px; height: 64px;
+    display: grid; place-items: center;
+    border: 1px solid #44443f; border-radius: 8px;
+    color: var(--text-muted);
+  }
+  .rune svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .rune.lit {
+    color: var(--accent); border-color: var(--accent);
+    background: var(--accent-dim);
+    box-shadow: 0 0 16px rgba(201,255,87,0.2);
+  }
+  .rune-panel p { color: #b5b3ac; font-size: 0.85rem; line-height: 1.6; }
+  .rune-caption { color: var(--text-muted); font-size: 0.78rem; }
+  @media (max-width: 600px) {
+    .rune-compare, .case-facts { grid-template-columns: 1fr; }
+    .case-facts { gap: 0.6rem; }
+  }
+
   .detail-nav {
     display: flex; justify-content: space-between; align-items: flex-start;
     margin-top: 3rem; padding-top: 1.5rem;
@@ -584,6 +634,11 @@
     transition: opacity var(--transition);
   }
   .resume-page .download-btn:hover { opacity: 0.85; }
+  @media (max-width: 600px) {
+    .resume-page .resume-avatar { width: 72px; height: 72px; }
+    .resume-page .page-title { font-size: 1.3rem; }
+    .resume-page .download-btn { white-space: nowrap; }
+  }
 
   .resume-section { margin-bottom: 2.5rem; }
   .resume-section > h3 {
@@ -595,6 +650,10 @@
     border-bottom: 1px solid var(--border);
   }
   .resume-entry { margin-bottom: 1.75rem; }
+  .resume-intro p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; max-width: 720px; }
+  .resume-intro .resume-headline { color: var(--text); font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .resume-entry a { color: var(--accent); }
+  .resume-entry h4 + .skills-list { margin-top: 0.6rem; }
   .resume-entry h4 {
     font-family: var(--font-display);
     font-size: 0.95rem; font-weight: 700; margin-bottom: 0.1rem;
@@ -896,7 +955,7 @@
 <div class="page active" id="page-home">
   <div class="home-center" id="home-center">
     <h1>George <em>Schober</em></h1>
-    <p>Expert Technical Designer on Call of Duty specializing in AI and the systems that support it. Focused on designing compelling AI combatants and building the tools and pipelines that empower designers to do their best work.</p>
+    <p>Senior game designer and prototyper working on Call of Duty. I build combat, enemy AI, and systems from first prototype to release, and use generative AI to get there faster.</p>
     <div class="project-row" id="project-row">
       <div class="project-card" onclick="navigate('cod')">
         <img src="images/cod.jpg" alt="Call of Duty">
@@ -964,14 +1023,12 @@
 
     <div class="cod-timeline">
 
-      <!-- UNRELEASED -->
+      <!-- ONGOING WORK -->
       <div class="cod-game cod-game-locked">
-        <div class="cod-year-label">NDA</div>
+        <div class="cod-year-label">Now</div>
         <div class="cod-year-dot"></div>
-        <h3 class="cod-game-title">Unreleased</h3>
-        <img class="cod-game-hero" src="images/cod-unreleased.webp" alt="Unreleased Call of Duty title">
-
-        <p class="cod-game-note"><em>Details under NDA.</em> Much of the work below is from an in-development Call of Duty mode, alongside ongoing combat and AI work on upcoming titles.</p>
+        <h3 class="cod-game-title">Ongoing work</h3>
+        <p class="cod-game-note">Current work across Call of Duty, including a mode still in development.</p>
 
         <h4>AI Design & Combat Systems</h4>
         <ul>
@@ -1000,8 +1057,29 @@
         <ul>
           <li>Integrated Generative AI into daily scripting work: drafting implementations I then review and refine, as well as rapidly prototyping new AI behaviors</li>
           <li>Authored custom prompts and instructions that automate documentation updates for behavior changes and tuning values, and that enforce our internal tooling APIs when AI assistants edit engine data files</li>
-          <li>Drafted learning materials and gave multiple presentations with the goal of helping other designers understand how they might better incorporate these tools in their daily work</li>
-          <li>Built custom AI skills tailored to other departments' workflows, starting with Narrative Design</li>
+          <li>Trained a team of 20 designers to use these tools in their daily work, through presentations and learning materials</li>
+          <li>Built in-game bug-capture tools that Production has begun using</li>
+        </ul>
+      </div>
+
+      <!-- MODERN WARFARE 4 -->
+      <div class="cod-game">
+        <div class="cod-year-label">2026</div>
+        <div class="cod-year-dot"></div>
+        <h3 class="cod-game-title">Modern Warfare 4</h3>
+        <img class="cod-game-hero" src="images/cod-mw4.webp" alt="Modern Warfare 4" style="object-position: 50% 25%;">
+        <ul>
+          <li>Developed destructible riot shields wielded by AI combatants
+            <!-- VIDEO: add videos/mw4-riot-shield.mp4, then uncomment
+            <video class="cod-clip" src="videos/mw4-riot-shield.mp4" controls muted loop playsinline preload="metadata" aria-label="AI combatant with a destructible riot shield"></video>
+            -->
+          </li>
+          <li>Developed a reckless charge behavior that AI combatants use to pursue players
+            <!-- VIDEO: add videos/mw4-reckless-charge.mp4, then uncomment
+            <video class="cod-clip" src="videos/mw4-reckless-charge.mp4" controls muted loop playsinline preload="metadata" aria-label="AI combatant charging at the player"></video>
+            -->
+          </li>
+          <li>Developed new ladder traversals that let AI combatants mount ladders placed on parapets of various heights and depths</li>
         </ul>
       </div>
 
@@ -1014,7 +1092,7 @@
         <ul>
           <li>Designed and implemented ambush behavior for melee soldier AI types that utilize cover and concealment to surprise the player</li>
           <li>Designed and prototyped a destructible riot shield feature for AI, introducing a new approach to player strategy</li>
-          <li>Established new methods and standards for how designers populate big maps with AI, drastically increasing the amount of work a single designer could output</li>
+          <li>Created the method for filling an entire map with ambient AI encounters. No full-map solution existed before, and this one made it achievable for a team of two designers</li>
           <li>Mentored junior designers on the team and contributed to the design team's pipelines</li>
         </ul>
       </div>
@@ -1044,6 +1122,7 @@
               <li>Promoted community engagement upon release; added complexity and longevity to the overall mode</li>
               <li>Started as a brainstorm; leadership requested a prototype, then iterated through multiple rounds of feedback</li>
             </ul>
+            <a class="ext-link" href="#zip-doors">Read the ZIP doors case study →</a>
           </li>
           <li>Redesigned and created the attack helicopter enemy, along with new pathing logic continually used for helicopter movement</li>
         </ul>
@@ -1054,6 +1133,63 @@
     <button id="unlock-cod" class="unlock-btn" onclick="unlockCod()">Unlock — AI Design</button>
     <div class="detail-nav">
       <div></div>
+      <a onclick="navigate('rockstar')">Next →<span>GTA VI</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- CASE STUDY: ZIP DOORS -->
+<div class="page" id="page-zip-doors">
+  <div class="detail case-study">
+    <img class="detail-header-img" src="images/cod-mw3.webp" alt="Call of Duty: Modern Warfare III">
+    <h2>ZIP doors: turning a guessing game into a puzzle</h2>
+    <p class="subtitle">ZIP doors are the hidden fast-travel portals in Modern Warfare III Zombies. Players enter a three-rune code, and each valid code leads to a different destination.</p>
+
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Concept, prototype, and design</dd></div>
+      <div><dt>Game</dt><dd>Modern Warfare III Zombies</dd></div>
+      <div><dt>Released</dt><dd>2023</dd></div>
+    </dl>
+
+    <h3>The goal</h3>
+    <p class="case-body">The idea started in a brainstorm, and leadership asked for a prototype. I wanted any player who chose to stop and engage with a door to understand it within their first encounter.</p>
+
+    <h3>The problem</h3>
+    <p class="case-body">The first version gave no feedback when a player entered a code, so they had to guess three-rune combinations at random. Some spent far too long on it. Others gave up without ever meaningfully engaging with the mechanic.</p>
+
+    <h3>What I changed</h3>
+    <p class="case-body"><strong>Correct runes stay lit.</strong> If a rune continues a valid sequence, it stays lit. Players can now tell which choices were right and build on them.</p>
+    <div class="rune-compare">
+      <div class="rune-panel">
+        <h4>Original design</h4>
+        <div class="rune-row" role="img" aria-label="Three runes entered, none lit">
+          <span class="rune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 9l7-6 7 6"/></svg></span>
+          <span class="rune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/></svg></span>
+          <span class="rune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></span>
+        </div>
+        <p>The code fails. Nothing shows which runes were right.</p>
+      </div>
+      <div class="rune-panel">
+        <h4>Revised design</h4>
+        <div class="rune-row" role="img" aria-label="Three runes entered, the first two lit">
+          <span class="rune lit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 9l7-6 7 6"/></svg></span>
+          <span class="rune lit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/></svg></span>
+          <span class="rune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></span>
+        </div>
+        <p>The first two runes are on track. The third is not.</p>
+      </div>
+    </div>
+    <p class="rune-caption">Simplified illustration of the same failed attempt. Not in-game art.</p>
+    <p class="case-body" style="margin-top: 1.5rem;"><strong>Destinations are spread evenly.</strong> I distributed the valid codes across all the rune combinations, giving players the best chance of finding one wherever they started.</p>
+
+    <h3>The result</h3>
+    <p class="case-body">The first encounter went from random guessing to problem solving. Players could tell when they had done something right or wrong, and the time needed to brute-force a valid code dropped significantly.</p>
+    <p class="case-body">After release, players mapped the network together. IGN published a guide to the portal locations and codes, and community creators worked the doors into routes for solving a companion easter egg.</p>
+    <a class="ext-link" href="https://www.ign.com/wikis/call-of-duty-mw3/All_Portal_Locations_and_Codes_in_MW3_Zombies" target="_blank" rel="noopener">IGN: portal locations and codes ↗</a><br>
+    <a class="ext-link" href="https://youtu.be/ZY8ZAT-egMw?t=219" target="_blank" rel="noopener">Video: using portals in the easter egg ↗</a>
+
+    <div class="detail-nav">
+      <a onclick="navigate('cod')">← Back to<span>Call of Duty</span></a>
       <a onclick="navigate('rockstar')">Next →<span>GTA VI</span></a>
     </div>
   </div>
@@ -1100,7 +1236,7 @@
       <span class="tag">AI Design</span>
       <span class="tag">Generalist</span>
     </div>
-    <p class="subtitle">A pirate-themed up-to-12-player action-arcade game where two teams race to one of four win conditions. IndieCade Audience Choice Award 2017 · Steam, 2021 · Nintendo Switch, 2022.</p>
+    <p class="subtitle">A pirate-themed up-to-12-player action-arcade game where two teams race to one of four win conditions. Steam, 2021 · Nintendo Switch, 2022.</p>
     <a class="ext-link" href="https://store.steampowered.com/app/1455900/Plunder_Panic/" target="_blank" rel="noopener">View on Steam ↗</a>
     <a class="ext-link" href="https://www.nintendo.com/us/store/products/plunder-panic-switch/" target="_blank" rel="noopener" style="margin-left: 1.25rem;">View on Switch ↗</a>
     <div class="images-row">
@@ -1166,83 +1302,86 @@
       </div>
       <a class="download-btn" href="GeorgeSchoberResume.pdf" target="_blank" rel="noopener">↓ PDF</a>
     </div>
+    <div class="resume-section resume-intro">
+      <p class="resume-headline">Senior game designer and prototyper: combat, systems, and AI-assisted development</p>
+      <p>Game designer with a computer science degree and 6+ years in AAA on Call of Duty and Grand Theft Auto. I build my own prototypes, tune them through feedback, and take them to release. I use generative AI in daily scripting and prototyping, and teach other designers to do the same.</p>
+    </div>
     <div class="resume-section">
-      <h3>Professional Experience</h3>
+      <h3>Experience</h3>
       <div class="resume-entry">
-        <h4>Expert Technical Designer — High Moon Studios</h4>
-        <div class="meta">Call of Duty franchise · 2022 – Present</div>
-
-        <h5>AI Design & Combat</h5>
+        <h4>Expert Technical Designer, High Moon Studios</h4>
+        <div class="meta">Call of Duty: Modern Warfare 4, Black Ops 7, Black Ops 6, Modern Warfare III · 2022 – Present</div>
         <ul>
-          <li>Designed new Grenade Launcher AI archetype that lets players actively dodge incoming fire — a first for the franchise</li>
-          <li>Conceived and implemented a drone enemy archetype featuring destructible parts and multiple unique combat behaviors</li>
-          <li>Created new Juggernaut-type AI with area-denial attacks and coordinated group behaviors; improvements adopted into core systems and standard soldier types in future titles</li>
-          <li>Scripted an elemental damage system that interacts with enemy AI in distinct ways, widening player combat strategy</li>
-        </ul>
-
-        <h5>Foundational Systems</h5>
-        <ul>
-          <li>Built a shared-markup spawn system enabling a small design team to mark up geometry at scale, replacing per-activity markup with area-level rules</li>
-          <li>Extended the Zombies ammo-mod system with support for custom attachments; authored new reusable status effects for future modes</li>
-          <li>Conceived and developed a new fast-travel system for the MWZ game mode (Modern Warfare III)</li>
-        </ul>
-
-        <h5>Cross-discipline Leadership</h5>
-        <ul>
-          <li>Took on a design-leadership role as the team scaled — cross-discipline check-ins, production planning, and mentorship of junior designers</li>
-          <li>Served as primary design liaison to a partner studio, gathering feedback and driving objective ideation across twice-weekly planning sessions</li>
-        </ul>
-
-        <h5>Generative AI</h5>
-        <ul>
-          <li>Integrated Generative AI into daily scripting and documentation workflows; authored custom prompts and instructions that automate documentation updates and enforce internal tooling APIs</li>
-          <li>Drafted learning materials and gave presentations helping the Design team incorporate these tools into their daily work; built custom AI skills tailored to other departments' workflows, starting with Narrative Design</li>
+          <li>Took Modern Warfare III Zombies fast travel from brainstorm to release. During development, players guessed codes blindly or gave up, so I added feedback for each correct rune and spread destinations evenly across combinations, turning guesswork into problem solving (<a href="#zip-doors">case study</a>)</li>
+          <li>Developed enemy AI features for Modern Warfare 4: destructible riot shields, a reckless charge for pursuing players, and ladder traversals that work across parapets of varying height and depth</li>
+          <li>Created the method for filling an entire Black Ops 7 map with ambient AI encounters, where no full-map solution existed, making it achievable for a team of two designers</li>
+          <li>Designed and implemented Black Ops 7 melee enemies that ambush from cover</li>
+          <li>Balanced parts of the Black Ops 6 campaign stealth system and fixed enemy AI issues directly in C++</li>
+          <li>Brought generative AI into daily scripting and behavior prototyping, then trained a team of 20 designers to use it; built in-game bug-capture tools that Production has begun using</li>
+          <li>Led twice-weekly planning with a partner studio in Shanghai as primary design liaison; mentored junior designers</li>
         </ul>
       </div>
       <div class="resume-entry">
-        <h4>Game Designer: Open World Events — Rockstar San Diego</h4>
-        <div class="meta">Grand Theft Auto series · 2020 – 2022</div>
+        <h4>Game Designer, Open World Events, Rockstar San Diego</h4>
+        <div class="meta">Grand Theft Auto VI · 2020 – 2022</div>
         <ul>
-          <li>Designed and produced open world encounters for organic player discovery</li>
-          <li>Created project templates standardizing event creation</li>
-          <li>Designed NPC behavioral responses based on interaction context</li>
-          <li>Implemented new components to manage shared behavior between events</li>
-          <li>Refactored existing components into a new script framework</li>
+          <li>Designed and scripted open world encounters in C# for organic discovery and replayability, working with Code on NPC behavior and Writing on dialogue</li>
+          <li>Created project templates that cut event setup from hours to minutes</li>
+          <li>Built reusable components for behavior shared between events, and moved existing ones to a new script framework</li>
         </ul>
       </div>
     </div>
     <div class="resume-section">
-      <h3>Notable Projects</h3>
+      <h3>Selected Projects</h3>
+      <div class="resume-entry">
+        <h4>Browser arcade shooter</h4>
+        <div class="meta"><a href="#home">Playable on this site</a> · 2026</div>
+        <ul>
+          <li>Designed and built with Claude Code in about three days: three boss fights, power-ups, and upgrades unlocked by exploring my work</li>
+        </ul>
+      </div>
       <div class="resume-entry">
         <h4>Plunder Panic</h4>
-        <div class="meta">IndieCade Audience Choice Award 2017 · Steam, 2021 · Nintendo Switch, 2022</div>
-        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.1rem;">Dual-utility AI, node-based movement with modified A* pathing, interchangeable action system, universal data tracking for balance</p>
+        <div class="meta">Party action game for up to 12 players (Steam, Switch) · Gameplay Programmer, MSU Games for Entertainment and Learning Lab · 2019 – 2020</div>
+        <ul>
+          <li>Built the bots’ decision-making and pathfinding, plus data tracking for balance; reworked the gold chest to fix imbalanced play</li>
+        </ul>
       </div>
       <div class="resume-entry">
         <h4>Whipslash</h4>
-        <div class="meta">2020 Independent Games Festival · Producer + Lead Programmer</div>
-        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.1rem;">Kung-fu circle attack system, grapple traversal, aim-assisted axe throwing, ragdoll system; managed a team of 10 students across a semester</p>
+        <div class="meta">VR action game · Producer and Lead Programmer · Independent Games Festival 2020 entrant</div>
+        <ul>
+          <li>Led 10 students for a semester; built enemy attack coordination, grapple traversal, and aim-assisted axe throwing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="resume-section">
+      <h3>Skills</h3>
+      <div class="resume-entry">
+        <h4>Design</h4>
+        <div class="skills-list">
+          <span>Combat</span><span>Enemy AI</span><span>Systems</span><span>Open World Encounters</span><span>Balance</span><span>Rapid Prototyping</span>
+        </div>
+      </div>
+      <div class="resume-entry">
+        <h4>Technical</h4>
+        <div class="skills-list">
+          <span>Unity</span><span>C#</span><span>C++</span><span>Python</span><span>JavaScript</span><span>Visual Scripting</span><span>Behavior Trees</span><span>Perforce</span><span>Jira</span><span>Confluence</span>
+        </div>
+      </div>
+      <div class="resume-entry">
+        <h4>Generative AI</h4>
+        <div class="skills-list">
+          <span>Codex</span><span>Claude Code</span><span>Custom Instructions</span><span>AI-Assisted Prototyping</span>
+        </div>
       </div>
     </div>
     <div class="resume-section">
       <h3>Education</h3>
       <div class="resume-entry">
         <h4>Michigan State University</h4>
-        <div class="meta">B.S. Computer Science · Minor in Game Design &amp; Development · GPA 3.82 · May 2020</div>
+        <div class="meta">B.S. Computer Science, Minor in Game Design and Development · GPA 3.82 · May 2020</div>
       </div>
-    </div>
-    <div class="resume-section">
-      <h3>Skills</h3>
-      <div class="skills-list">
-        <span>C#</span><span>C++</span><span>C</span><span>Python</span>
-        <span>JavaScript</span><span>Visual Scripting</span><span>Behavior Trees</span>
-        <span>Unity</span><span>VR Development</span><span>Perforce</span>
-        <span>Jira</span><span>Confluence</span><span>Codex / Generative AI Tooling</span>
-      </div>
-    </div>
-    <div class="resume-section">
-      <h3>Interests</h3>
-      <p style="color:var(--text-muted);font-size:0.88rem;">Artificial Intelligence · Machine Learning · Systems Design · Tool Development · Psychology Behind Player Choice · Game Theory</p>
     </div>
   </div>
 </div>
@@ -1285,7 +1424,7 @@
 // ─────────────────────────────────────────────
 // NAVIGATION
 // ─────────────────────────────────────────────
-const pages = ['home','cod','rockstar','plunderpanic','whipslash','resume'];
+const pages = ['home','cod','zip-doors','rockstar','plunderpanic','whipslash','resume'];
 function navigate(page) {
   pages.forEach(p => document.getElementById('page-' + p).classList.remove('active'));
   document.getElementById('page-' + page).classList.add('active');
