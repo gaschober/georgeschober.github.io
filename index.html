@@ -254,7 +254,17 @@
     transition: filter var(--transition);
   }
   .project-card:hover img { filter: brightness(1.0) saturate(1.05); }
+  /* Wide logo: show all of it on its own black background */
+  .project-card img.card-logo { object-fit: contain; background: #000; }
   .card-body { padding: 0.85rem 1rem 1rem; }
+  .card-sublink {
+    display: block; margin-top: 0.75rem; padding: 0.5rem 0.4rem;
+    border: 1px solid var(--border); border-radius: 6px;
+    color: var(--text); font-size: 0.74rem; font-weight: 600; line-height: 1.3;
+    text-decoration: none;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .card-sublink:hover, .card-sublink:focus-visible { border-color: var(--accent); color: var(--accent); }
   .card-body h3 {
     font-family: var(--font-display);
     font-size: 0.98rem; font-weight: 700;
@@ -554,7 +564,7 @@
   }
   .case-facts dd { color: var(--text); font-size: 0.9rem; }
   .rune-compare {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    display: grid; gap: 1rem;
     margin: 1.5rem 0 0.6rem;
   }
   .rune-panel {
@@ -563,24 +573,94 @@
     padding: 1.25rem;
   }
   .rune-panel h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 1rem; }
-  .rune-row { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
-  .rune {
-    width: 56px; height: 64px;
-    display: grid; place-items: center;
-    border: 1px solid #44443f; border-radius: 8px;
-    color: var(--text-muted);
+  .rune-steps {
+    list-style: none; margin: 0 0 1rem; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
   }
-  .rune svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .rune-step-label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.78rem; }
+  .rune-row { display: flex; gap: 0.4rem; }
+  /* Tiles are crops of the art book page (698px-wide source shown at 420px).
+     Gold is the original art; inactive runes are tinted purple. */
+  .rune {
+    width: 53px; height: 64px;
+    border: 1px solid #b06cff; border-radius: 8px;
+    background: url('images/zip-doors-artbook.webp') no-repeat;
+    background-size: 420px auto;
+    filter: grayscale(1) brightness(0.75) contrast(2.2) sepia(1) hue-rotate(225deg) saturate(4);
+  }
+  .rune-1 { background-position: -41px -254px; }
+  .rune-2 { background-position: -132px -254px; }
+  .rune-3 { background-position: -224px -254px; }
+  .rune-4 { background-position: -325px -254px; }
+  .rune-5 { background-position: -39px -371px; }
+  .rune-6 { background-position: -135px -371px; }
+  .rune-7 { background-position: -219px -371px; }
+  .rune-8 { background-position: -306px -371px; }
+  .rune-banner {
+    display: grid; grid-template-columns: repeat(8, 53px);
+    justify-content: space-evenly; gap: 1rem 0.5rem;
+    padding: 1.25rem 1rem; margin-bottom: 2rem;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: radial-gradient(ellipse at center, #4a2380, #150a26 80%);
+  }
   .rune.lit {
-    color: var(--accent); border-color: var(--accent);
-    background: var(--accent-dim);
-    box-shadow: 0 0 16px rgba(201,255,87,0.2);
+    border-color: #ffc65c;
+    filter: none;
+    box-shadow: 0 0 18px rgba(255,190,80,0.4);
   }
   .rune-panel p { color: #b5b3ac; font-size: 0.85rem; line-height: 1.6; }
+  .case-steps {
+    color: #b5b3ac; font-size: 0.95rem; line-height: 1.7;
+    max-width: 680px; padding-left: 1.3rem; margin: 0 0 1rem;
+  }
+  .case-steps li { margin-bottom: 0.5rem; }
+  .case-steps li::marker { color: var(--accent); font-weight: 700; }
+  .case-steps strong { color: var(--text); }
+  .case-figure { margin: 1.75rem 0; max-width: 680px; }
+  .case-figure-art { max-width: 460px; }
+  .case-figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .case-video { display: block; position: relative; }
+  .case-figure .case-video img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .case-play {
+    position: absolute; inset: 0; margin: auto; width: 64px; height: 64px;
+    border-radius: 50%; background: rgba(10,10,12,0.8);
+    display: grid; place-items: center; transition: background var(--transition);
+  }
+  .case-play::after {
+    content: ''; margin-left: 5px;
+    border-left: 20px solid var(--accent);
+    border-top: 12px solid transparent; border-bottom: 12px solid transparent;
+  }
+  .case-video:hover .case-play { background: #000; }
+  .case-figure figcaption { color: var(--text-muted); font-size: 0.78rem; line-height: 1.6; margin-top: 0.6rem; }
+  .case-figure a { color: var(--accent); }
+  .guess-table { width: 100%; max-width: 680px; border-collapse: collapse; margin: 1.25rem 0 1.5rem; }
+  .guess-table th, .guess-table td { padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: baseline; }
+  .guess-table th { color: #b5b3ac; font-size: 0.88rem; font-weight: 500; }
+  .guess-table th:first-child { text-align: left; padding-left: 0; }
+  .guess-table td { font-size: 1.35rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .guess-table td:last-child { color: var(--accent); }
+  .press-card {
+    display: grid; grid-template-columns: 240px 1fr; max-width: 680px;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: var(--bg-card); color: var(--text); text-decoration: none;
+    transition: border-color var(--transition), background var(--transition);
+  }
+  .press-card:hover, .press-card:focus-visible { border-color: var(--accent); background: var(--bg-card-hover); }
+  .press-art {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 2rem 1rem;
+    background: radial-gradient(circle at center, #4a2380, #150a26 75%);
+  }
+  .press-body { display: flex; flex-direction: column; justify-content: center; gap: 0.45rem; padding: 1.4rem 1.5rem; }
+  .press-source { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; }
+  .press-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+  .press-cta { color: var(--accent); font-size: 0.85rem; font-weight: 600; }
   .rune-caption { color: var(--text-muted); font-size: 0.78rem; }
   @media (max-width: 600px) {
-    .rune-compare, .case-facts { grid-template-columns: 1fr; }
+    .rune-steps, .case-facts, .press-card { grid-template-columns: 1fr; }
     .case-facts { gap: 0.6rem; }
+    .rune-banner { grid-template-columns: repeat(4, 53px); }
   }
 
   .detail-nav {
@@ -958,13 +1038,14 @@
     <p>Expert technical designer working on Call of Duty. I build combat, enemy AI, and systems from first prototype to release, and use generative AI to get there faster.</p>
     <div class="project-row" id="project-row">
       <div class="project-card" onclick="navigate('cod')">
-        <img src="images/cod.jpg" alt="Call of Duty">
+        <img class="card-logo" src="images/cod.jpg" alt="Call of Duty">
         <div class="card-body">
           <h3>Call of Duty</h3>
           <div class="skill-tags">
             <span class="tag">AI Design</span>
             <span class="tag">Combat Design</span>
           </div>
+          <a class="card-sublink" href="#zip-doors" onclick="event.stopPropagation()">ZIP doors case study →</a>
         </div>
       </div>
       <div class="project-card" onclick="navigate('rockstar')">
@@ -1070,14 +1151,10 @@
         <img class="cod-game-hero" src="images/cod-mw4.webp" alt="Modern Warfare 4" style="object-position: 50% 25%;">
         <ul>
           <li>Developed destructible riot shields wielded by AI combatants
-            <!-- VIDEO: add videos/mw4-riot-shield.mp4, then uncomment
-            <video class="cod-clip" src="videos/mw4-riot-shield.mp4" controls muted loop playsinline preload="metadata" aria-label="AI combatant with a destructible riot shield"></video>
-            -->
+            <video class="cod-clip" src="videos/mw4-riot-shield.mp4" poster="images/mw4-riot-shield.jpg" controls muted loop playsinline preload="metadata" aria-label="AI combatant with a destructible riot shield"></video>
           </li>
           <li>Developed a reckless charge behavior that AI combatants use to pursue players
-            <!-- VIDEO: add videos/mw4-reckless-charge.mp4, then uncomment
-            <video class="cod-clip" src="videos/mw4-reckless-charge.mp4" controls muted loop playsinline preload="metadata" aria-label="AI combatant charging at the player"></video>
-            -->
+            <video class="cod-clip" src="videos/mw4-reckless-charge.mp4" poster="images/mw4-reckless-charge.jpg" controls muted loop playsinline preload="metadata" aria-label="AI combatant charging at the player"></video>
           </li>
           <li>Developed new ladder traversals that let AI combatants mount ladders placed on parapets of various heights and depths</li>
         </ul>
@@ -1141,52 +1218,129 @@
 <!-- CASE STUDY: ZIP DOORS -->
 <div class="page" id="page-zip-doors">
   <div class="detail case-study">
-    <img class="detail-header-img" src="images/cod-mw3.webp" alt="Call of Duty: Modern Warfare III">
+    <div class="rune-banner" role="img" aria-label="The eight ZIP door runes, glowing gold">
+      <span class="rune rune-1 lit"></span><span class="rune rune-2 lit"></span><span class="rune rune-3 lit"></span><span class="rune rune-4 lit"></span><span class="rune rune-5 lit"></span><span class="rune rune-6 lit"></span><span class="rune rune-7 lit"></span><span class="rune rune-8 lit"></span>
+    </div>
     <h2>ZIP doors: turning a guessing game into a puzzle</h2>
-    <p class="subtitle">ZIP doors are the hidden fast-travel portals in Modern Warfare III Zombies. Players enter a three-rune code, and each valid code leads to a different destination.</p>
+    <p class="subtitle">ZIP doors are the hidden fast-travel portals in Modern Warfare III Zombies. Players enter a three-rune code, and each valid code leads to a different destination. They started as my idea in a brainstorming exercise. After a positive internal reception, I was asked to make them a reality.</p>
 
     <dl class="case-facts">
-      <div><dt>Role</dt><dd>Concept, prototype, and design</dd></div>
+      <div><dt>Role</dt><dd>Concept, design, and development</dd></div>
       <div><dt>Game</dt><dd>Modern Warfare III Zombies</dd></div>
       <div><dt>Released</dt><dd>2023</dd></div>
     </dl>
 
-    <h3>The goal</h3>
-    <p class="case-body">The idea started in a brainstorm, and leadership asked for a prototype. I wanted any player who chose to stop and engage with a door to understand it within their first encounter.</p>
+    <h3>Goals</h3>
+    <ol class="case-steps">
+      <li><strong>Show off the open world.</strong> Create an easter egg that highlights the mode's new open world setting.</li>
+      <li><strong>Make travel less tedious.</strong> Getting around the map was tedious, and players can't control where they spawn. I wanted to give them a way to choose where they go.</li>
+      <li><strong>Reward knowledge.</strong> The mode lacked meaningful progression. If I was going to introduce a new mechanic, I wanted players to feel progress based on their knowledge of the game.</li>
+      <li><strong>Reach beyond the game.</strong> Easter eggs should bring players together on other platforms. I wanted to create something that escaped the game world.</li>
+    </ol>
 
-    <h3>The problem</h3>
-    <p class="case-body">The first version gave no feedback when a player entered a code, so they had to guess three-rune combinations at random. Some spent far too long on it. Others gave up without ever meaningfully engaging with the mechanic.</p>
+    <h3>What is a ZIP door?</h3>
+    <p class="case-body">Modern Warfare III Zombies takes place in Urzikstan, a large open map that squads cross on foot or by vehicle. A ZIP door, short for Zero-Point Interdimensional Portal, is a hidden stone doorway that teleports players to other parts of the map.</p>
+    <ol class="case-steps">
+      <li><strong>Find a door.</strong> Doors aren't marked on the map, and they only appear when a player gets close.</li>
+      <li><strong>Shoot three runes in order.</strong> The runes work like an address. Each valid sequence leads to one fixed destination.</li>
+      <li><strong>Pay and step through.</strong> Opening the portal costs 1,000 Essence, the currency players earn in a match. The trip is one-way.</li>
+    </ol>
+    <p class="case-body">Players can't choose where they spawn, but with a code they can choose where they go next.</p>
+    <figure class="case-figure case-figure-art">
+      <img src="images/zip-doors-artbook.webp" alt="Art book page titled ZIP Doors, showing eight glowing runes carved into dark stone">
+      <figcaption>The ZIP doors page in the Call of Duty Zombies art book. The runes are drawn to resemble everyday objects, so friends playing together can describe them to each other.</figcaption>
+    </figure>
 
-    <h3>What I changed</h3>
-    <p class="case-body"><strong>Correct runes stay lit.</strong> If a rune continues a valid sequence, it stays lit. Players can now tell which choices were right and build on them.</p>
+    <h3>Finding the codes</h3>
+    <p class="case-body">I gave every destination its own three-rune code, hidden in the world at the spot where the portal lets out. The runes stay invisible until a player gets close, then reveal themselves.</p>
+    <figure class="case-figure">
+      <img src="images/zip-doors-destination.webp" alt="In-game view of three glowing purple runes revealed on the windows of a boat cabin" loading="lazy">
+      <figcaption>A destination code revealed on the side of a boat. I brightened the runes in this screenshot to make them easier to see.</figcaption>
+    </figure>
+    <p class="case-body">Finding codes means exploring the open world, and what players learn stays with them. The codes don't change between matches, so each one a player knows is a destination they can reach from any ZIP door, or share with friends.</p>
+
+    <h3>Entering a code</h3>
+    <p class="case-body">To use a door, players shoot three of its runes in order. In my original design, the runes didn't respond along the way. A valid code opened the portal, and anything else simply failed.</p>
     <div class="rune-compare">
       <div class="rune-panel">
         <h4>Original design</h4>
-        <div class="rune-row" role="img" aria-label="Three runes entered, none lit">
-          <span class="rune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 9l7-6 7 6"/></svg></span>
-          <span class="rune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/></svg></span>
-          <span class="rune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></span>
-        </div>
-        <p>The code fails. Nothing shows which runes were right.</p>
-      </div>
-      <div class="rune-panel">
-        <h4>Revised design</h4>
-        <div class="rune-row" role="img" aria-label="Three runes entered, the first two lit">
-          <span class="rune lit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 9l7-6 7 6"/></svg></span>
-          <span class="rune lit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/></svg></span>
-          <span class="rune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></span>
-        </div>
-        <p>The first two runes are on track. The third is not.</p>
+        <ol class="rune-steps">
+          <li>
+            <span class="rune-step-label">1st rune: correct</span>
+            <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">2nd rune: correct</span>
+            <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">3rd rune: wrong</span>
+            <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+        </ol>
+        <p>Nothing changes along the way, so the player only learns that the code failed.</p>
       </div>
     </div>
-    <p class="rune-caption">Simplified illustration of the same failed attempt. Not in-game art.</p>
+    <p class="rune-caption">A failed attempt in the original design, shot by shot. Purple runes are inactive.</p>
+
+    <h3>The problem</h3>
+    <p class="case-body">Players who hadn't found a code could still experiment at a door, but with no feedback they had to guess three-rune combinations at random. Through playtests and questioning participants, I found that this approach introduced too much friction to a player's first encounter. Some would spend far too long guessing, while others gave up without ever meaningfully engaging with the mechanic. I wanted players to feel like they discovered something, which meant striking a balance in the amount of friction.</p>
+
+    <h3>The solution</h3>
+    <p class="case-body"><strong>Runes respond to every shot.</strong> Each rune lights up the moment a player shoots it, as long as it continues a valid code. A wrong rune turns them all off, and the player starts again knowing how far they got.</p>
+    <div class="rune-compare">
+      <div class="rune-panel">
+        <h4>Revised design</h4>
+        <ol class="rune-steps">
+          <li>
+            <span class="rune-step-label">1st rune: correct</span>
+            <div class="rune-row" role="img" aria-label="First rune lit"><span class="rune rune-1 lit"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">2nd rune: correct</span>
+            <div class="rune-row" role="img" aria-label="First two runes lit"><span class="rune rune-1 lit"></span><span class="rune rune-2 lit"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">3rd rune: wrong</span>
+            <div class="rune-row" role="img" aria-label="All runes turned off"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+        </ol>
+        <p>Two runes lit, then all three went dark. The player knows the first two were right and only needs a new third rune.</p>
+      </div>
+    </div>
+    <p class="rune-caption">The same attempt in the revised design. Gold runes are active and purple runes are inactive.</p>
     <p class="case-body" style="margin-top: 1.5rem;"><strong>Destinations are spread evenly.</strong> I distributed the valid codes across all the rune combinations, giving players the best chance of finding one wherever they started.</p>
+    <p class="case-body"><strong>Together, they cut the guesswork.</strong> Eight runes make 336 possible three-rune codes, and only 24 of them lead somewhere. Here's what that means for a player with no code:</p>
+    <table class="guess-table">
+      <thead><tr><th scope="col">Guesses to find a code</th><th scope="col">Original</th><th scope="col">Revised</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">On average, about</th><td>13.5</td><td>4.5</td></tr>
+        <tr><th scope="row">Most wrong guesses possible</th><td>312</td><td>10</td></tr>
+      </tbody>
+    </table>
+    <p class="case-body">With 24 codes spread across eight runes, every rune starts at least two of them, so the first shot always lights up. From there, a player can miss the second rune at most five times and the third at most five. There's still something to work out, but every guess gets them closer.</p>
 
     <h3>The result</h3>
-    <p class="case-body">The first encounter went from random guessing to problem solving. Players could tell when they had done something right or wrong, and the time needed to brute-force a valid code dropped significantly.</p>
-    <p class="case-body">After release, players mapped the network together. IGN published a guide to the portal locations and codes, and community creators worked the doors into routes for solving a companion easter egg.</p>
-    <a class="ext-link" href="https://www.ign.com/wikis/call-of-duty-mw3/All_Portal_Locations_and_Codes_in_MW3_Zombies" target="_blank" rel="noopener">IGN: portal locations and codes ↗</a><br>
-    <a class="ext-link" href="https://youtu.be/ZY8ZAT-egMw?t=219" target="_blank" rel="noopener">Video: using portals in the easter egg ↗</a>
+    <p class="case-body">The first encounter went from random guessing to problem solving. Players could tell when they had done something right or wrong, and by the math, finding a code by experimenting takes about a third of the guesses.</p>
+    <p class="case-body">The finished design came back to each of the original goals:</p>
+    <ol class="case-steps">
+      <li><strong>Show off the open world.</strong> Doors and codes are hidden across Urzikstan, so finding them takes players through the map.</li>
+      <li><strong>Make travel less tedious.</strong> Players who know a code can cross the map in one step, wherever they spawned.</li>
+      <li><strong>Reward knowledge.</strong> Codes are progression that players carry in their heads, and their options grow with every one they learn.</li>
+      <li><strong>Reach beyond the game.</strong> Players worked together to map the network, counting 17 entrances and 24 destinations. IGN published a guide to the locations and codes, and community creators worked the doors into routes for solving a companion easter egg.</li>
+    </ol>
+    <figure class="case-figure">
+      <a class="case-video" href="https://youtu.be/ZY8ZAT-egMw?t=219" target="_blank" rel="noopener" aria-label="Watch the easter egg guide on YouTube"><img src="https://i.ytimg.com/vi/ZY8ZAT-egMw/maxresdefault.jpg" alt="Thumbnail of MrRoflWaffles' Modern Warfare III Zombies easter egg guide" loading="lazy"><span class="case-play" aria-hidden="true"></span></a>
+      <figcaption>MrRoflWaffles' easter egg guide uses ZIP doors as part of its route. <a href="https://youtu.be/ZY8ZAT-egMw?t=219" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
+    </figure>
+    <a class="press-card" href="https://www.ign.com/wikis/call-of-duty-mw3/All_Portal_Locations_and_Codes_in_MW3_Zombies" target="_blank" rel="noopener">
+      <span class="press-art" aria-hidden="true"><span class="rune rune-1 lit"></span><span class="rune rune-2 lit"></span><span class="rune rune-3 lit"></span></span>
+      <span class="press-body">
+        <span class="press-source">IGN game guide</span>
+        <span class="press-title">All Portal Locations and Codes in MW3 Zombies</span>
+        <span class="press-cta">Read the guide ↗</span>
+      </span>
+    </a>
 
     <div class="detail-nav">
       <a onclick="navigate('cod')">← Back to<span>Call of Duty</span></a>
@@ -1349,7 +1503,7 @@
       </div>
       <div class="resume-entry">
         <h4>Whipslash</h4>
-        <div class="meta">VR action game · Producer and Lead Programmer · Independent Games Festival 2020 entrant</div>
+        <div class="meta">VR action game · Producer and Lead Programmer · Independent Games Festival 2020</div>
         <ul>
           <li>Led 10 students for a semester; built enemy attack coordination, grapple traversal, and aim-assisted axe throwing</li>
         </ul>
