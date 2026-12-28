@@ -486,6 +486,12 @@
     font-weight: 800; letter-spacing: -0.04em;
     margin-bottom: 0.75rem;
   }
+  /* Syne is hard to read at sentence length; long headings finish in the body font. */
+  .detail .h2-tagline {
+    display: block; margin-top: 0.35rem;
+    font-family: var(--font-body); font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    font-weight: 500; letter-spacing: 0; line-height: 1.35;
+  }
   .detail .subtitle {
     color: var(--text-muted); font-size: 0.9rem;
     margin-bottom: 2rem; max-width: 620px;
@@ -579,6 +585,10 @@
     list-style: none; margin: 0 0 1rem; padding: 0;
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
   }
+  #page-zip-doors h3:not(.continues) { font-size: 0.9rem; margin-top: 2.5rem; }
+  /* Continues the section above it, so no divider line. */
+  .detail h3.continues { border-bottom: 0; padding-bottom: 0; color: #d3e8a0; }
+  .rune-seq-title { margin-bottom: 0.6rem; color: var(--text); font-size: 0.82rem; font-weight: 500; }
   .rune-step-label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.78rem; }
   .rune-row { display: flex; gap: 0.4rem; }
   /* Tiles are crops of the art book page (698px-wide source shown at 420px).
@@ -1223,7 +1233,7 @@
     <div class="rune-banner" role="img" aria-label="The eight ZIP door runes, glowing gold">
       <span class="rune rune-1 lit"></span><span class="rune rune-2 lit"></span><span class="rune rune-3 lit"></span><span class="rune rune-4 lit"></span><span class="rune rune-5 lit"></span><span class="rune rune-6 lit"></span><span class="rune rune-7 lit"></span><span class="rune rune-8 lit"></span>
     </div>
-    <h2>ZIP doors: turning a guessing game into a puzzle</h2>
+    <h2>ZIP doors<span class="h2-tagline"> Turning a guessing game into a puzzle</span></h2>
     <p class="subtitle">ZIP doors are the hidden fast-travel portals in Modern Warfare III Zombies. Players enter a three-rune code, and each valid code leads to a different destination. They started as my idea in a brainstorming exercise. After a positive internal reception, I was asked to make them a reality.</p>
 
     <dl class="case-facts">
@@ -1262,10 +1272,11 @@
     <p class="case-body">Finding codes means exploring the open world, and what players learn stays with them. The codes don't change between matches, so each one a player knows is a destination they can reach from any ZIP door.</p>
 
     <h3>Entering a code</h3>
-    <p class="case-body">To use a door, players shoot three of its runes in order. In my original design, the runes didn't respond along the way. A valid code opened the portal, and anything else simply failed.</p>
+    <p class="case-body">To use a door, players shoot three of its runes in order. A valid code opens the portal, and anything else fails.</p>
     <div class="rune-compare">
       <div class="rune-panel">
         <h4>Original design</h4>
+        <h5 class="rune-seq-title">Wrong code</h5>
         <ol class="rune-steps">
           <li>
             <span class="rune-step-label">1st rune: correct</span>
@@ -1280,15 +1291,31 @@
             <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
           </li>
         </ol>
-        <p>Nothing changes along the way, so the player only learns that the code failed.</p>
+        <h5 class="rune-seq-title">Valid code</h5>
+        <ol class="rune-steps">
+          <li>
+            <span class="rune-step-label">1st rune: correct</span>
+            <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">2nd rune: correct</span>
+            <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">3rd rune: correct</span>
+            <div class="rune-row" role="img" aria-label="All three runes lit"><span class="rune rune-1 lit"></span><span class="rune rune-2 lit"></span><span class="rune rune-3 lit"></span></div>
+          </li>
+        </ol>
+        <p>Nothing changes along the way, so the player only learns that the code failed or succeeded.</p>
       </div>
     </div>
-    <p class="rune-caption">A failed attempt in the original design, shot by shot. Purple runes are inactive.</p>
+    <p class="rune-caption">A wrong code and a valid code in the original design, shot by shot. Gold runes are active and purple runes are inactive.</p>
 
-    <h3>The problem</h3>
-    <p class="case-body">Players who hadn't found a code could still experiment at a door, but with no feedback they had to guess three-rune combinations at random. Through playtests and questioning participants, I found that this approach introduced too much friction to a player's first encounter. Some would spend far too long guessing, while others gave up without ever meaningfully engaging with the mechanic. I wanted players to feel like they discovered something, which meant striking a balance in the amount of friction.</p>
+    <h3 class="continues">The problem</h3>
+    <p class="case-body"><strong>Players had to guess.</strong> In my original design, the runes didn't respond along the way. Players who hadn't found a code could still experiment at a door, but with no feedback they had to guess three-rune combinations at random.</p>
+    <p class="case-body"><strong>Some got stuck, others gave up.</strong> Through playtests and questioning participants, I found that this approach introduced too much friction to a player's first encounter. Some would spend far too long guessing, while others gave up without ever meaningfully engaging with the mechanic. I wanted players to feel like they discovered something, which meant striking a balance in the amount of friction.</p>
 
-    <h3>The solution</h3>
+    <h3 class="continues">The solution</h3>
     <p class="case-body"><strong>Runes respond to every shot.</strong> Each rune lights up the moment a player shoots it, as long as it continues a valid code. A wrong rune turns them all off, and the player starts again knowing how far they got.</p>
     <div class="rune-compare">
       <div class="rune-panel">
@@ -1310,7 +1337,7 @@
         <p>Two runes lit, then all three went dark. The player knows the first two were right and only needs a new third rune.</p>
       </div>
     </div>
-    <p class="rune-caption">The same attempt in the revised design. Gold runes are active and purple runes are inactive.</p>
+    <p class="rune-caption">The same wrong code in the revised design. Gold runes are active and purple runes are inactive.</p>
     <p class="case-body" style="margin-top: 1.5rem;"><strong>Destinations are spread evenly.</strong> I distributed the valid codes across all the rune combinations, giving players the best chance of finding one wherever they started.</p>
     <p class="case-body"><strong>Together, they cut the guesswork.</strong> Eight runes make 336 possible three-rune codes, and only 24 of them lead somewhere. Here's what that means for a player with no code:</p>
     <table class="guess-table">
