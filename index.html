@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0f">
-<title>George Schober — Expert Technical Designer</title>
-<meta name="description" content="Expert Technical Designer on Call of Duty specializing in AI. Portfolio covering enemy archetype design, combat systems, and generative-AI-augmented tooling.">
+<title>George Schober: Expert Technical Designer</title>
+<meta name="description" content="Expert technical designer working on Call of Duty. Combat, enemy AI, and systems design, from first prototype to release.">
 <link rel="canonical" href="https://georgeschober.com/">
 
 <!-- Open Graph (Facebook, LinkedIn, Slack, iMessage, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="George Schober">
-<meta property="og:title" content="George Schober — Expert Technical Designer">
-<meta property="og:description" content="Expert Technical Designer on Call of Duty specializing in AI. Portfolio covering enemy archetype design, combat systems, and generative-AI-augmented tooling.">
+<meta property="og:title" content="George Schober: Expert Technical Designer">
+<meta property="og:description" content="Expert technical designer working on Call of Duty. Combat, enemy AI, and systems design, from first prototype to release.">
 <meta property="og:url" content="https://georgeschober.com/">
 <meta property="og:image" content="https://georgeschober.com/images/avatar.png">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="George Schober — Expert Technical Designer">
-<meta name="twitter:description" content="Expert Technical Designer on Call of Duty specializing in AI. Portfolio covering enemy archetype design, combat systems, and generative-AI-augmented tooling.">
+<meta name="twitter:title" content="George Schober: Expert Technical Designer">
+<meta name="twitter:description" content="Expert technical designer working on Call of Duty. Combat, enemy AI, and systems design, from first prototype to release.">
 <meta name="twitter:image" content="https://georgeschober.com/images/avatar.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,6 +171,7 @@
   #page-rockstar .detail,
   #page-plunderpanic .detail,
   #page-whipslash .detail,
+  #page-zip-doors .detail,
   .resume-page {
     background: rgba(10,10,15,0.75);
     backdrop-filter: blur(18px);
@@ -253,7 +254,17 @@
     transition: filter var(--transition);
   }
   .project-card:hover img { filter: brightness(1.0) saturate(1.05); }
+  /* Wide logo: show all of it on its own black background */
+  .project-card img.card-logo { object-fit: contain; background: #000; }
   .card-body { padding: 0.85rem 1rem 1rem; }
+  .card-sublink {
+    display: block; margin-top: 0.75rem; padding: 0.5rem 0.4rem;
+    border: 1px solid var(--border); border-radius: 6px;
+    color: var(--text); font-size: 0.74rem; font-weight: 600; line-height: 1.3;
+    text-decoration: none;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .card-sublink:hover, .card-sublink:focus-visible { border-color: var(--accent); color: var(--accent); }
   .card-body h3 {
     font-family: var(--font-display);
     font-size: 0.98rem; font-weight: 700;
@@ -392,6 +403,11 @@
     margin-bottom: 1rem;
   }
   .cod-game-locked .cod-game-hero { opacity: 0.55; }
+  .cod-clip {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); border-radius: 10px;
+    margin: 0.75rem 0 1rem;
+  }
   .cod-game-note {
     color: var(--text-muted);
     font-size: 0.88rem;
@@ -533,6 +549,120 @@
     box-shadow: none;
   }
 
+  /* ── CASE STUDY ── */
+  .case-study .case-body {
+    color: #b5b3ac; font-size: 0.95rem; line-height: 1.75;
+    max-width: 680px; margin-bottom: 1rem;
+  }
+  .case-body strong { color: var(--text); }
+  .case-facts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .case-facts dt {
+    color: var(--text-muted); font-size: 0.75rem;
+  }
+  .case-facts dd { color: var(--text); font-size: 0.9rem; }
+  .rune-compare {
+    display: grid; gap: 1rem;
+    margin: 1.5rem 0 0.6rem;
+  }
+  .rune-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .rune-panel h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 1rem; }
+  .rune-steps {
+    list-style: none; margin: 0 0 1rem; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  .rune-step-label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.78rem; }
+  .rune-row { display: flex; gap: 0.4rem; }
+  /* Tiles are crops of the art book page (698px-wide source shown at 420px).
+     Gold is the original art; inactive runes are tinted purple. */
+  .rune {
+    width: 53px; height: 64px;
+    border: 1px solid #b06cff; border-radius: 8px;
+    background: url('images/zip-doors-artbook.webp') no-repeat;
+    background-size: 420px auto;
+    filter: grayscale(1) brightness(0.75) contrast(2.2) sepia(1) hue-rotate(225deg) saturate(4);
+  }
+  .rune-1 { background-position: -41px -254px; }
+  .rune-2 { background-position: -132px -254px; }
+  .rune-3 { background-position: -224px -254px; }
+  .rune-4 { background-position: -325px -254px; }
+  .rune-5 { background-position: -39px -371px; }
+  .rune-6 { background-position: -135px -371px; }
+  .rune-7 { background-position: -219px -371px; }
+  .rune-8 { background-position: -306px -371px; }
+  .rune-banner {
+    display: grid; grid-template-columns: repeat(8, 53px);
+    justify-content: space-evenly; gap: 1rem 0.5rem;
+    padding: 1.25rem 1rem; margin-bottom: 2rem;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: radial-gradient(ellipse at center, #4a2380, #150a26 80%);
+  }
+  .rune.lit {
+    border-color: #ffc65c;
+    filter: none;
+    box-shadow: 0 0 18px rgba(255,190,80,0.4);
+  }
+  .rune-panel p { color: #b5b3ac; font-size: 0.85rem; line-height: 1.6; }
+  .case-steps {
+    color: #b5b3ac; font-size: 0.95rem; line-height: 1.7;
+    max-width: 680px; padding-left: 1.3rem; margin: 0 0 1rem;
+  }
+  .case-steps li { margin-bottom: 0.5rem; }
+  .case-steps li::marker { color: var(--accent); font-weight: 700; }
+  .case-steps strong { color: var(--text); }
+  .case-figure { margin: 1.75rem 0; max-width: 680px; }
+  .case-figure-art { max-width: 460px; }
+  .case-figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .case-video { display: block; position: relative; }
+  .case-figure .case-video img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .case-play {
+    position: absolute; inset: 0; margin: auto; width: 64px; height: 64px;
+    border-radius: 50%; background: rgba(10,10,12,0.8);
+    display: grid; place-items: center; transition: background var(--transition);
+  }
+  .case-play::after {
+    content: ''; margin-left: 5px;
+    border-left: 20px solid var(--accent);
+    border-top: 12px solid transparent; border-bottom: 12px solid transparent;
+  }
+  .case-video:hover .case-play { background: #000; }
+  .case-figure figcaption { color: var(--text-muted); font-size: 0.78rem; line-height: 1.6; margin-top: 0.6rem; }
+  .case-figure a { color: var(--accent); }
+  .guess-table { width: 100%; max-width: 680px; border-collapse: collapse; margin: 1.25rem 0 1.5rem; }
+  .guess-table th, .guess-table td { padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: baseline; }
+  .guess-table th { color: #b5b3ac; font-size: 0.88rem; font-weight: 500; }
+  .guess-table th:first-child { text-align: left; padding-left: 0; }
+  .guess-table td { font-size: 1.35rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .guess-table td:last-child { color: var(--accent); }
+  .press-card {
+    display: grid; grid-template-columns: 240px 1fr; max-width: 680px;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: var(--bg-card); color: var(--text); text-decoration: none;
+    transition: border-color var(--transition), background var(--transition);
+  }
+  .press-card:hover, .press-card:focus-visible { border-color: var(--accent); background: var(--bg-card-hover); }
+  .press-art {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 2rem 1rem;
+    background: radial-gradient(circle at center, #4a2380, #150a26 75%);
+  }
+  .press-body { display: flex; flex-direction: column; justify-content: center; gap: 0.45rem; padding: 1.4rem 1.5rem; }
+  .press-source { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; }
+  .press-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+  .press-cta { color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+  .rune-caption { color: var(--text-muted); font-size: 0.78rem; }
+  @media (max-width: 600px) {
+    .rune-steps, .case-facts, .press-card { grid-template-columns: 1fr; }
+    .case-facts { gap: 0.6rem; }
+    .rune-banner { grid-template-columns: repeat(4, 53px); }
+  }
+
   .detail-nav {
     display: flex; justify-content: space-between; align-items: flex-start;
     margin-top: 3rem; padding-top: 1.5rem;
@@ -584,6 +714,11 @@
     transition: opacity var(--transition);
   }
   .resume-page .download-btn:hover { opacity: 0.85; }
+  @media (max-width: 600px) {
+    .resume-page .resume-avatar { width: 72px; height: 72px; }
+    .resume-page .page-title { font-size: 1.3rem; }
+    .resume-page .download-btn { white-space: nowrap; }
+  }
 
   .resume-section { margin-bottom: 2.5rem; }
   .resume-section > h3 {
@@ -595,6 +730,10 @@
     border-bottom: 1px solid var(--border);
   }
   .resume-entry { margin-bottom: 1.75rem; }
+  .resume-intro p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; max-width: 720px; }
+  .resume-intro .resume-headline { color: var(--text); font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .resume-entry a { color: var(--accent); }
+  .resume-entry h4 + .skills-list { margin-top: 0.6rem; }
   .resume-entry h4 {
     font-family: var(--font-display);
     font-size: 0.95rem; font-weight: 700; margin-bottom: 0.1rem;
@@ -896,16 +1035,17 @@
 <div class="page active" id="page-home">
   <div class="home-center" id="home-center">
     <h1>George <em>Schober</em></h1>
-    <p>Expert Technical Designer on Call of Duty specializing in AI and the systems that support it. Focused on designing compelling AI combatants and building the tools and pipelines that empower designers to do their best work.</p>
+    <p>Expert technical designer working on Call of Duty. I build combat, enemy AI, and systems from first prototype to release, and use generative AI to get there faster.</p>
     <div class="project-row" id="project-row">
       <div class="project-card" onclick="navigate('cod')">
-        <img src="images/cod.jpg" alt="Call of Duty">
+        <img class="card-logo" src="images/cod.jpg" alt="Call of Duty">
         <div class="card-body">
           <h3>Call of Duty</h3>
           <div class="skill-tags">
             <span class="tag">AI Design</span>
             <span class="tag">Combat Design</span>
           </div>
+          <a class="card-sublink" href="#zip-doors" onclick="event.stopPropagation()">ZIP doors case study →</a>
         </div>
       </div>
       <div class="project-card" onclick="navigate('rockstar')">
@@ -964,14 +1104,12 @@
 
     <div class="cod-timeline">
 
-      <!-- UNRELEASED -->
+      <!-- ONGOING WORK -->
       <div class="cod-game cod-game-locked">
-        <div class="cod-year-label">NDA</div>
+        <div class="cod-year-label">Now</div>
         <div class="cod-year-dot"></div>
-        <h3 class="cod-game-title">Unreleased</h3>
-        <img class="cod-game-hero" src="images/cod-unreleased.webp" alt="Unreleased Call of Duty title">
-
-        <p class="cod-game-note"><em>Details under NDA.</em> Much of the work below is from an in-development Call of Duty mode, alongside ongoing combat and AI work on upcoming titles.</p>
+        <h3 class="cod-game-title">Ongoing work</h3>
+        <p class="cod-game-note">Current work across Call of Duty, including a mode still in development.</p>
 
         <h4>AI Design & Combat Systems</h4>
         <ul>
@@ -1000,8 +1138,25 @@
         <ul>
           <li>Integrated Generative AI into daily scripting work: drafting implementations I then review and refine, as well as rapidly prototyping new AI behaviors</li>
           <li>Authored custom prompts and instructions that automate documentation updates for behavior changes and tuning values, and that enforce our internal tooling APIs when AI assistants edit engine data files</li>
-          <li>Drafted learning materials and gave multiple presentations with the goal of helping other designers understand how they might better incorporate these tools in their daily work</li>
-          <li>Built custom AI skills tailored to other departments' workflows, starting with Narrative Design</li>
+          <li>Trained a team of 20 designers to use these tools in their daily work, through presentations and learning materials</li>
+          <li>Built in-game bug-capture tools that Production has begun using</li>
+        </ul>
+      </div>
+
+      <!-- MODERN WARFARE 4 -->
+      <div class="cod-game">
+        <div class="cod-year-label">2026</div>
+        <div class="cod-year-dot"></div>
+        <h3 class="cod-game-title">Modern Warfare 4</h3>
+        <img class="cod-game-hero" src="images/cod-mw4.webp" alt="Modern Warfare 4" style="object-position: 50% 25%;">
+        <ul>
+          <li>Developed destructible riot shields wielded by AI combatants
+            <video class="cod-clip" src="videos/mw4-riot-shield.mp4" poster="images/mw4-riot-shield.jpg" controls muted loop playsinline preload="metadata" aria-label="AI combatant with a destructible riot shield"></video>
+          </li>
+          <li>Developed a reckless charge behavior that AI combatants use to pursue players
+            <video class="cod-clip" src="videos/mw4-reckless-charge.mp4" poster="images/mw4-reckless-charge.jpg" controls muted loop playsinline preload="metadata" aria-label="AI combatant charging at the player"></video>
+          </li>
+          <li>Developed new ladder traversals that let AI combatants mount ladders placed on parapets of various heights and depths</li>
         </ul>
       </div>
 
@@ -1014,7 +1169,7 @@
         <ul>
           <li>Designed and implemented ambush behavior for melee soldier AI types that utilize cover and concealment to surprise the player</li>
           <li>Designed and prototyped a destructible riot shield feature for AI, introducing a new approach to player strategy</li>
-          <li>Established new methods and standards for how designers populate big maps with AI, drastically increasing the amount of work a single designer could output</li>
+          <li>Created the method for filling an entire map with ambient AI encounters. No full-map solution existed before, and this one made it achievable for a team of two designers</li>
           <li>Mentored junior designers on the team and contributed to the design team's pipelines</li>
         </ul>
       </div>
@@ -1044,6 +1199,7 @@
               <li>Promoted community engagement upon release; added complexity and longevity to the overall mode</li>
               <li>Started as a brainstorm; leadership requested a prototype, then iterated through multiple rounds of feedback</li>
             </ul>
+            <a class="ext-link" href="#zip-doors">Read the ZIP doors case study →</a>
           </li>
           <li>Redesigned and created the attack helicopter enemy, along with new pathing logic continually used for helicopter movement</li>
         </ul>
@@ -1054,6 +1210,140 @@
     <button id="unlock-cod" class="unlock-btn" onclick="unlockCod()">Unlock — AI Design</button>
     <div class="detail-nav">
       <div></div>
+      <a onclick="navigate('rockstar')">Next →<span>GTA VI</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- CASE STUDY: ZIP DOORS -->
+<div class="page" id="page-zip-doors">
+  <div class="detail case-study">
+    <div class="rune-banner" role="img" aria-label="The eight ZIP door runes, glowing gold">
+      <span class="rune rune-1 lit"></span><span class="rune rune-2 lit"></span><span class="rune rune-3 lit"></span><span class="rune rune-4 lit"></span><span class="rune rune-5 lit"></span><span class="rune rune-6 lit"></span><span class="rune rune-7 lit"></span><span class="rune rune-8 lit"></span>
+    </div>
+    <h2>ZIP doors: turning a guessing game into a puzzle</h2>
+    <p class="subtitle">ZIP doors are the hidden fast-travel portals in Modern Warfare III Zombies. Players enter a three-rune code, and each valid code leads to a different destination. They started as my idea in a brainstorming exercise. After a positive internal reception, I was asked to make them a reality.</p>
+
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Concept, design, and development</dd></div>
+      <div><dt>Game</dt><dd>Modern Warfare III Zombies</dd></div>
+      <div><dt>Released</dt><dd>2023</dd></div>
+    </dl>
+
+    <h3>Goals</h3>
+    <ol class="case-steps">
+      <li><strong>Show off the open world.</strong> Create an easter egg that highlights the mode's new open world setting.</li>
+      <li><strong>Make travel less tedious.</strong> Getting around the map was tedious, and players can't control where they spawn. I wanted to give them a way to choose where they go.</li>
+      <li><strong>Reward knowledge.</strong> The mode lacked meaningful progression. If I was going to introduce a new mechanic, I wanted players to feel progress based on their knowledge of the game.</li>
+      <li><strong>Reach beyond the game.</strong> Easter eggs should bring players together on other platforms. I wanted to create something that escaped the game world.</li>
+    </ol>
+
+    <h3>What is a ZIP door?</h3>
+    <p class="case-body">Modern Warfare III Zombies takes place in Urzikstan, a large open map that squads cross on foot or by vehicle. A ZIP door, short for Zero-Point Interdimensional Portal, is a hidden stone doorway that teleports players to other parts of the map.</p>
+    <ol class="case-steps">
+      <li><strong>Find a door.</strong> Doors aren't marked on the map, and they only appear when a player gets close.</li>
+      <li><strong>Shoot three runes in order.</strong> The runes work like an address. Each valid sequence leads to one fixed destination.</li>
+      <li><strong>Pay and step through.</strong> Opening the portal costs 1,000 Essence, the currency players earn in a match. The trip is one-way.</li>
+    </ol>
+    <p class="case-body">Players can't choose where they spawn, but with a code they can choose where they go next.</p>
+    <figure class="case-figure case-figure-art">
+      <img src="images/zip-doors-artbook.webp" alt="Art book page titled ZIP Doors, showing eight glowing runes carved into dark stone">
+      <figcaption>The ZIP doors page in the Call of Duty Zombies art book. The runes are drawn to resemble everyday objects, so friends playing together can describe them to each other.</figcaption>
+    </figure>
+
+    <h3>Finding the codes</h3>
+    <p class="case-body">I gave every destination its own three-rune code, hidden in the world at the spot where the portal lets out. The runes stay invisible until a player gets close, then reveal themselves.</p>
+    <figure class="case-figure">
+      <img src="images/zip-doors-destination.webp" alt="In-game view of three glowing purple runes revealed on the windows of a boat cabin" loading="lazy">
+      <figcaption>A destination code revealed on the side of a boat. I brightened the runes in this screenshot to make them easier to see.</figcaption>
+    </figure>
+    <p class="case-body">Finding codes means exploring the open world, and what players learn stays with them. The codes don't change between matches, so each one a player knows is a destination they can reach from any ZIP door, or share with friends.</p>
+
+    <h3>Entering a code</h3>
+    <p class="case-body">To use a door, players shoot three of its runes in order. In my original design, the runes didn't respond along the way. A valid code opened the portal, and anything else simply failed.</p>
+    <div class="rune-compare">
+      <div class="rune-panel">
+        <h4>Original design</h4>
+        <ol class="rune-steps">
+          <li>
+            <span class="rune-step-label">1st rune: correct</span>
+            <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">2nd rune: correct</span>
+            <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">3rd rune: wrong</span>
+            <div class="rune-row" role="img" aria-label="No runes lit"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+        </ol>
+        <p>Nothing changes along the way, so the player only learns that the code failed.</p>
+      </div>
+    </div>
+    <p class="rune-caption">A failed attempt in the original design, shot by shot. Purple runes are inactive.</p>
+
+    <h3>The problem</h3>
+    <p class="case-body">Players who hadn't found a code could still experiment at a door, but with no feedback they had to guess three-rune combinations at random. Through playtests and questioning participants, I found that this approach introduced too much friction to a player's first encounter. Some would spend far too long guessing, while others gave up without ever meaningfully engaging with the mechanic. I wanted players to feel like they discovered something, which meant striking a balance in the amount of friction.</p>
+
+    <h3>The solution</h3>
+    <p class="case-body"><strong>Runes respond to every shot.</strong> Each rune lights up the moment a player shoots it, as long as it continues a valid code. A wrong rune turns them all off, and the player starts again knowing how far they got.</p>
+    <div class="rune-compare">
+      <div class="rune-panel">
+        <h4>Revised design</h4>
+        <ol class="rune-steps">
+          <li>
+            <span class="rune-step-label">1st rune: correct</span>
+            <div class="rune-row" role="img" aria-label="First rune lit"><span class="rune rune-1 lit"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">2nd rune: correct</span>
+            <div class="rune-row" role="img" aria-label="First two runes lit"><span class="rune rune-1 lit"></span><span class="rune rune-2 lit"></span><span class="rune rune-3"></span></div>
+          </li>
+          <li>
+            <span class="rune-step-label">3rd rune: wrong</span>
+            <div class="rune-row" role="img" aria-label="All runes turned off"><span class="rune rune-1"></span><span class="rune rune-2"></span><span class="rune rune-3"></span></div>
+          </li>
+        </ol>
+        <p>Two runes lit, then all three went dark. The player knows the first two were right and only needs a new third rune.</p>
+      </div>
+    </div>
+    <p class="rune-caption">The same attempt in the revised design. Gold runes are active and purple runes are inactive.</p>
+    <p class="case-body" style="margin-top: 1.5rem;"><strong>Destinations are spread evenly.</strong> I distributed the valid codes across all the rune combinations, giving players the best chance of finding one wherever they started.</p>
+    <p class="case-body"><strong>Together, they cut the guesswork.</strong> Eight runes make 336 possible three-rune codes, and only 24 of them lead somewhere. Here's what that means for a player with no code:</p>
+    <table class="guess-table">
+      <thead><tr><th scope="col">Guesses to find a code</th><th scope="col">Original</th><th scope="col">Revised</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">On average, about</th><td>13.5</td><td>4.5</td></tr>
+        <tr><th scope="row">Most wrong guesses possible</th><td>312</td><td>10</td></tr>
+      </tbody>
+    </table>
+    <p class="case-body">With 24 codes spread across eight runes, every rune starts at least two of them, so the first shot always lights up. From there, a player can miss the second rune at most five times and the third at most five. There's still something to work out, but every guess gets them closer.</p>
+
+    <h3>The result</h3>
+    <p class="case-body">The first encounter went from random guessing to problem solving. Players could tell when they had done something right or wrong, and by the math, finding a code by experimenting takes about a third of the guesses.</p>
+    <p class="case-body">The finished design came back to each of the original goals:</p>
+    <ol class="case-steps">
+      <li><strong>Show off the open world.</strong> Doors and codes are hidden across Urzikstan, so finding them takes players through the map.</li>
+      <li><strong>Make travel less tedious.</strong> Players who know a code can cross the map in one step, wherever they spawned.</li>
+      <li><strong>Reward knowledge.</strong> Codes are progression that players carry in their heads, and their options grow with every one they learn.</li>
+      <li><strong>Reach beyond the game.</strong> Players worked together to map the network, counting 17 entrances and 24 destinations. IGN published a guide to the locations and codes, and community creators worked the doors into routes for solving a companion easter egg.</li>
+    </ol>
+    <figure class="case-figure">
+      <a class="case-video" href="https://youtu.be/ZY8ZAT-egMw?t=219" target="_blank" rel="noopener" aria-label="Watch the easter egg guide on YouTube"><img src="https://i.ytimg.com/vi/ZY8ZAT-egMw/maxresdefault.jpg" alt="Thumbnail of MrRoflWaffles' Modern Warfare III Zombies easter egg guide" loading="lazy"><span class="case-play" aria-hidden="true"></span></a>
+      <figcaption>MrRoflWaffles' easter egg guide uses ZIP doors as part of its route. <a href="https://youtu.be/ZY8ZAT-egMw?t=219" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
+    </figure>
+    <a class="press-card" href="https://www.ign.com/wikis/call-of-duty-mw3/All_Portal_Locations_and_Codes_in_MW3_Zombies" target="_blank" rel="noopener">
+      <span class="press-art" aria-hidden="true"><span class="rune rune-1 lit"></span><span class="rune rune-2 lit"></span><span class="rune rune-3 lit"></span></span>
+      <span class="press-body">
+        <span class="press-source">IGN game guide</span>
+        <span class="press-title">All Portal Locations and Codes in MW3 Zombies</span>
+        <span class="press-cta">Read the guide ↗</span>
+      </span>
+    </a>
+
+    <div class="detail-nav">
+      <a onclick="navigate('cod')">← Back to<span>Call of Duty</span></a>
       <a onclick="navigate('rockstar')">Next →<span>GTA VI</span></a>
     </div>
   </div>
@@ -1100,7 +1390,7 @@
       <span class="tag">AI Design</span>
       <span class="tag">Generalist</span>
     </div>
-    <p class="subtitle">A pirate-themed up-to-12-player action-arcade game where two teams race to one of four win conditions. IndieCade Audience Choice Award 2017 · Steam, 2021 · Nintendo Switch, 2022.</p>
+    <p class="subtitle">A pirate-themed up-to-12-player action-arcade game where two teams race to one of four win conditions. Steam, 2021 · Nintendo Switch, 2022.</p>
     <a class="ext-link" href="https://store.steampowered.com/app/1455900/Plunder_Panic/" target="_blank" rel="noopener">View on Steam ↗</a>
     <a class="ext-link" href="https://www.nintendo.com/us/store/products/plunder-panic-switch/" target="_blank" rel="noopener" style="margin-left: 1.25rem;">View on Switch ↗</a>
     <div class="images-row">
@@ -1166,83 +1456,86 @@
       </div>
       <a class="download-btn" href="GeorgeSchoberResume.pdf" target="_blank" rel="noopener">↓ PDF</a>
     </div>
+    <div class="resume-section resume-intro">
+      <p class="resume-headline">Expert Technical Designer: Combat, Systems, and AI-assisted Development</p>
+      <p>Game designer with a computer science degree and 6+ years in AAA on Call of Duty and Grand Theft Auto. I build my own prototypes, tune them through feedback, and take them to release. I use generative AI in daily scripting and prototyping, and teach other designers to do the same.</p>
+    </div>
     <div class="resume-section">
       <h3>Professional Experience</h3>
       <div class="resume-entry">
-        <h4>Expert Technical Designer — High Moon Studios</h4>
-        <div class="meta">Call of Duty franchise · 2022 – Present</div>
-
-        <h5>AI Design & Combat</h5>
+        <h4>Expert Technical Designer, High Moon Studios</h4>
+        <div class="meta">Call of Duty: Modern Warfare 4, Black Ops 7, Black Ops 6, Modern Warfare III · 2022 – Present</div>
         <ul>
-          <li>Designed new Grenade Launcher AI archetype that lets players actively dodge incoming fire — a first for the franchise</li>
-          <li>Conceived and implemented a drone enemy archetype featuring destructible parts and multiple unique combat behaviors</li>
-          <li>Created new Juggernaut-type AI with area-denial attacks and coordinated group behaviors; improvements adopted into core systems and standard soldier types in future titles</li>
-          <li>Scripted an elemental damage system that interacts with enemy AI in distinct ways, widening player combat strategy</li>
-        </ul>
-
-        <h5>Foundational Systems</h5>
-        <ul>
-          <li>Built a shared-markup spawn system enabling a small design team to mark up geometry at scale, replacing per-activity markup with area-level rules</li>
-          <li>Extended the Zombies ammo-mod system with support for custom attachments; authored new reusable status effects for future modes</li>
-          <li>Conceived and developed a new fast-travel system for the MWZ game mode (Modern Warfare III)</li>
-        </ul>
-
-        <h5>Cross-discipline Leadership</h5>
-        <ul>
-          <li>Took on a design-leadership role as the team scaled — cross-discipline check-ins, production planning, and mentorship of junior designers</li>
-          <li>Served as primary design liaison to a partner studio, gathering feedback and driving objective ideation across twice-weekly planning sessions</li>
-        </ul>
-
-        <h5>Generative AI</h5>
-        <ul>
-          <li>Integrated Generative AI into daily scripting and documentation workflows; authored custom prompts and instructions that automate documentation updates and enforce internal tooling APIs</li>
-          <li>Drafted learning materials and gave presentations helping the Design team incorporate these tools into their daily work; built custom AI skills tailored to other departments' workflows, starting with Narrative Design</li>
+          <li>Took Modern Warfare III Zombies fast travel from brainstorm to release. During development, players guessed codes blindly or gave up, so I added feedback for each correct rune and spread destinations evenly across combinations, turning guesswork into problem solving (<a href="#zip-doors">case study</a>)</li>
+          <li>Developed enemy AI features for Modern Warfare 4: destructible riot shields, a reckless charge for pursuing players, and ladder traversals that work across parapets of varying height and depth</li>
+          <li>Created the method for filling an entire Black Ops 7 map with ambient AI encounters, where no full-map solution existed, making it achievable for a team of two designers</li>
+          <li>Designed and implemented Black Ops 7 melee enemies that ambush from cover</li>
+          <li>Balanced parts of the Black Ops 6 campaign stealth system and fixed enemy AI issues directly in C++</li>
+          <li>Brought generative AI into daily scripting and behavior prototyping, then trained a team of 20 designers to use it; built in-game bug-capture tools that Production has begun using</li>
+          <li>Led twice-weekly planning with a partner studio in Shanghai as primary design liaison; mentored junior designers</li>
         </ul>
       </div>
       <div class="resume-entry">
-        <h4>Game Designer: Open World Events — Rockstar San Diego</h4>
-        <div class="meta">Grand Theft Auto series · 2020 – 2022</div>
+        <h4>Game Designer, Open World Events, Rockstar San Diego</h4>
+        <div class="meta">Grand Theft Auto VI · 2020 – 2022</div>
         <ul>
-          <li>Designed and produced open world encounters for organic player discovery</li>
-          <li>Created project templates standardizing event creation</li>
-          <li>Designed NPC behavioral responses based on interaction context</li>
-          <li>Implemented new components to manage shared behavior between events</li>
-          <li>Refactored existing components into a new script framework</li>
+          <li>Designed and scripted open world encounters in C# for organic discovery and replayability, working with Code on NPC behavior and Writing on dialogue</li>
+          <li>Created project templates that cut event setup from hours to minutes</li>
+          <li>Built reusable components for behavior shared between events, and moved existing ones to a new script framework</li>
         </ul>
       </div>
     </div>
     <div class="resume-section">
-      <h3>Notable Projects</h3>
+      <h3>Additional Projects</h3>
+      <div class="resume-entry">
+        <h4>Browser arcade shooter</h4>
+        <div class="meta"><a href="#home">Playable on this site</a> · 2026</div>
+        <ul>
+          <li>Designed and built with Claude Code in about three days: three boss fights, power-ups, and upgrades unlocked by exploring my work</li>
+        </ul>
+      </div>
       <div class="resume-entry">
         <h4>Plunder Panic</h4>
-        <div class="meta">IndieCade Audience Choice Award 2017 · Steam, 2021 · Nintendo Switch, 2022</div>
-        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.1rem;">Dual-utility AI, node-based movement with modified A* pathing, interchangeable action system, universal data tracking for balance</p>
+        <div class="meta">Party action game for up to 12 players (Steam, Switch) · Gameplay Programmer, MSU Games for Entertainment and Learning Lab · 2019 – 2020</div>
+        <ul>
+          <li>Built the bots’ decision-making and pathfinding, plus data tracking for balance; reworked the gold chest to fix imbalanced play</li>
+        </ul>
       </div>
       <div class="resume-entry">
         <h4>Whipslash</h4>
-        <div class="meta">2020 Independent Games Festival · Producer + Lead Programmer</div>
-        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.1rem;">Kung-fu circle attack system, grapple traversal, aim-assisted axe throwing, ragdoll system; managed a team of 10 students across a semester</p>
+        <div class="meta">VR action game · Producer and Lead Programmer · Independent Games Festival 2020</div>
+        <ul>
+          <li>Led 10 students for a semester; built enemy attack coordination, grapple traversal, and aim-assisted axe throwing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="resume-section">
+      <h3>Skills</h3>
+      <div class="resume-entry">
+        <h4>Design</h4>
+        <div class="skills-list">
+          <span>Combat</span><span>Enemy AI</span><span>Systems</span><span>Open World Encounters</span><span>Balance</span><span>Rapid Prototyping</span>
+        </div>
+      </div>
+      <div class="resume-entry">
+        <h4>Technical</h4>
+        <div class="skills-list">
+          <span>Unity</span><span>C#</span><span>C++</span><span>Python</span><span>JavaScript</span><span>Visual Scripting</span><span>Behavior Trees</span><span>Perforce</span><span>Jira</span><span>Confluence</span>
+        </div>
+      </div>
+      <div class="resume-entry">
+        <h4>Generative AI</h4>
+        <div class="skills-list">
+          <span>Codex</span><span>Claude Code</span><span>AI-Assisted Prototyping</span>
+        </div>
       </div>
     </div>
     <div class="resume-section">
       <h3>Education</h3>
       <div class="resume-entry">
         <h4>Michigan State University</h4>
-        <div class="meta">B.S. Computer Science · Minor in Game Design &amp; Development · GPA 3.82 · May 2020</div>
+        <div class="meta">B.S. Computer Science, Minor in Game Design and Development · GPA 3.82 · May 2020</div>
       </div>
-    </div>
-    <div class="resume-section">
-      <h3>Skills</h3>
-      <div class="skills-list">
-        <span>C#</span><span>C++</span><span>C</span><span>Python</span>
-        <span>JavaScript</span><span>Visual Scripting</span><span>Behavior Trees</span>
-        <span>Unity</span><span>VR Development</span><span>Perforce</span>
-        <span>Jira</span><span>Confluence</span><span>Codex / Generative AI Tooling</span>
-      </div>
-    </div>
-    <div class="resume-section">
-      <h3>Interests</h3>
-      <p style="color:var(--text-muted);font-size:0.88rem;">Artificial Intelligence · Machine Learning · Systems Design · Tool Development · Psychology Behind Player Choice · Game Theory</p>
     </div>
   </div>
 </div>
@@ -1285,7 +1578,7 @@
 // ─────────────────────────────────────────────
 // NAVIGATION
 // ─────────────────────────────────────────────
-const pages = ['home','cod','rockstar','plunderpanic','whipslash','resume'];
+const pages = ['home','cod','zip-doors','rockstar','plunderpanic','whipslash','resume'];
 function navigate(page) {
   pages.forEach(p => document.getElementById('page-' + p).classList.remove('active'));
   document.getElementById('page-' + page).classList.add('active');
