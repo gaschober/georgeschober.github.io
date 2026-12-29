@@ -1483,7 +1483,7 @@
         <img class="resume-avatar" src="images/avatar.png" alt="George Schober">
         Resume
       </div>
-      <a class="download-btn" href="GeorgeSchoberResume.pdf" target="_blank" rel="noopener">↓ PDF</a>
+      <a class="download-btn" onclick="countEvent('resume-pdf')" href="GeorgeSchoberResume.pdf" target="_blank" rel="noopener">↓ PDF</a>
     </div>
     <div class="resume-section resume-intro">
       <p class="resume-headline">Expert Technical Designer: Combat, Systems, and AI-assisted Development</p>
@@ -1605,6 +1605,38 @@
 
 <script>
 // ─────────────────────────────────────────────
+// VISITOR COUNTS (GoatCounter: no cookies, no personal data)
+// ─────────────────────────────────────────────
+// The site is one document with hash pages, so each page is counted by hand.
+// Visit the site once with #ignore-my-visits to stop counting that browser.
+window.goatcounter = { no_onload: true };
+const visitQueue = [];
+let lastCountedPage = null;
+if (window.location.hash === '#ignore-my-visits') {
+  try { localStorage.setItem('skipgc', 't'); alert('Your visits from this browser will no longer be counted.'); }
+  catch (e) { alert('This browser blocked the setting, so your visits will still be counted.'); }
+}
+function sendVisits() {
+  // Wait for the counter script, and don't count tabs that were never looked at.
+  if (!window.goatcounter.count || document.visibilityState !== 'visible') return;
+  while (visitQueue.length) window.goatcounter.count(visitQueue.shift());
+}
+document.addEventListener('visibilitychange', sendVisits);
+function countPage(page) {
+  if (page === lastCountedPage) return;
+  const visit = { path: page === 'home' ? '/' : '/' + page, title: page };
+  // Only the first page of a visit came from the referring site.
+  if (lastCountedPage !== null) visit.referrer = '';
+  lastCountedPage = page;
+  visitQueue.push(visit);
+  sendVisits();
+}
+function countEvent(name) {
+  visitQueue.push({ path: name, title: name, event: true, referrer: '' });
+  sendVisits();
+}
+
+// ─────────────────────────────────────────────
 // NAVIGATION
 // ─────────────────────────────────────────────
 const pages = ['home','cod','zip-doors','rockstar','plunderpanic','whipslash','resume'];
@@ -1614,6 +1646,7 @@ function navigate(page) {
   document.getElementById('nav-work').classList.toggle('active', page !== 'resume');
   document.getElementById('nav-resume').classList.toggle('active', page === 'resume');
   window.location.hash = page === 'home' ? '' : page;
+  countPage(page);
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   const isHome = page === 'home';
@@ -1943,6 +1976,7 @@ window.addEventListener('hashchange', () => {
         gameStarted = true;
         if (isTouchDevice()) startAutoFire();
         showFlashMessage('NEW PROJECT STARTED', 'green');
+        countEvent('game-start');
       }
     }, { passive: true });
   }
@@ -4216,6 +4250,7 @@ window.addEventListener('hashchange', () => {
   updateHighScore();
 })();
 </script>
+<script data-goatcounter="https://gschober.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="sendVisits()"></script>
 
 </body>
 </html>
